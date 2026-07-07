@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Rishuu ❤️ Ishuu | Our Forever Story</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+
+background:#050505;
+
+color:white;
+
+overflow-x:hidden;
+
+}
+
+canvas{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+z-index:-2;
+}
+
+.hero{
+opacity: 0;
+animation: heroFade 2s ease forwards;  
+height:100vh;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+text-align:center;
+
+padding:25px;
+
+position:relative;
+
+}
+
+.glow{
+
+font-family:'Great Vibes',cursive;
+
+font-size:72px;
+
+color:#ff4d88;
+
+text-shadow:
+
+0 0 10px #ff4d88,
+
+0 0 25px #ff4d88,
+
+0 0 60px #ff0066;
+
+}
+
+.subtitle{
+
+font-size:22px;
+
+margin-top:15px;
+
+color:#eee;
+
+}
+
+.counter{
+
+margin-top:35px;
+
+font-size:28px;
+
+font-weight:bold;
+
+color:#ffd1dc;
+
+}
+
+.btn{
+
+margin-top:35px;
+
+padding:16px 40px;
+
+border:none;
+
+border-radius:40px;
+
+background:#ff0066;
+
+color:white;
+
+font-size:18px;
+
+cursor:pointer;
+
+transition:.4s;
+
+box-shadow:0 0 25px #ff0066;
+
+}
+
+.btn:hover{
+.btn{
+    position:relative;
+    overflow:hidden;
+}
+
+.btn::before{
+    content:'';
+    position:absolute;
+    top:0;
+    left:-120%;
+    width:60%;
+    height:100%;
+    background:rgba(255,255,255,.35);
+    transform:skewX(-25deg);
+    transition:.8s;
+}
+
+.btn:hover::before{
+    left:160%;
+}
+transform:scale(1.08);
+
+}
+
+section{
+
+padding:90px 25px;
+
+max-width:1100px;
+
+margin:auto;
+
+}
+
+.title{
+
+font-size:45px;
+
+text-align:center;
+
+margin-bottom:45px;
+
+font-family:'Great Vibes',cursive;
+
+color:#ff4d88;
+
+}
+
+.gallery{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+
+gap:25px;
+
+}
+
+.gallery img{
+
+width:100%;
+
+border-radius:20px;
+
+transition:.5s;
+
+box-shadow:0 0 25px rgba(255,0,102,.4);
+
+}
+
+.gallery img:hover{
+
+transform:scale(1.05);
+
+}
+
+.letter{
+
+background:rgba(255,255,255,.05);
+
+padding:35px;
+
+border-radius:20px;
+
+line-height:2;
+
+font-size:20px;
+
+backdrop-filter:blur(10px);
+
+}
+
+.end{
+
+height:100vh;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+flex-direction:column;
+
+text-align:center;
+
+}
+
+.end h1{
+
+font-size:65px;
+
+font-family:'Great Vibes',cursive;
+
+color:#ff4d88;
+
+margin-bottom:20px;
+
+}
+
+#hearts{
+
+position:fixed;
+
+top:0;
+
+left:0;
+
+pointer-events:none;
+
+width:100%;
+
+height:100%;
+
+overflow:hidden;
+
+z-index:-1;
+
+}
+
+.heart{
+
+position:absolute;
+
+color:#ff4d88;
+
+animation:fall linear forwards;
+
+}
+
+@keyframes fall{
+
+0%{
+
+transform:translateY(-100px);
+
+opacity:1;
+
+}
+
+100%{
+
+transform:translateY(120vh);
+
+opacity:0;
+
+}
+
+}
+@keyframes heroFade {
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+#loader{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:#000;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    z-index:9999;
+    transition:1s;
+}
+
+#loader h1{
+    font-family:'Great Vibes',cursive;
+    color:#ff4d88;
+    font-size:65px;
+    text-shadow:0 0 25px #ff4d88;
+}
+.glow{
+    animation: glowFloat 3s ease-in-out infinite;
+}
+
+.subtitle,
+.counter,
+.btn{
+    opacity:0;
+    transform:translateY(30px);
+    animation: fadeUp 1s forwards;
+}
+
+.subtitle{
+    animation-delay:1s;
+}
+
+.counter{
+    animation-delay:1.5s;
+}
+
+.btn{
+    animation-delay:2s;
+}
+
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@keyframes glowFloat{
+    0%,100%{
+        transform:translateY(0);
+    }
+    50%{
+        transform:translateY(-10px);
+    }
+}
+.slideshow{
+position:relative;
+max-width:700px;
+margin:auto;
+}
+
+.slide{
+width:100%;
+display:none;
+border-radius:25px;
+box-shadow:0 0 35px rgba(255,0,100,.5);
+animation:fade 1s;
+}
+
+.active{
+display:block;
+}
+
+.caption{
+margin-top:20px;
+text-align:center;
+font-size:24px;
+color:#ffd6e7;
+font-weight:bold;
+}
+
+@keyframes fade{
+from{opacity:0;}
+to{opacity:1;}
+}
+#letterBox{
+    max-height:0;
+    overflow:hidden;
+    opacity:0;
+    transform:translateY(-30px);
+    transition:all 1s ease;
+}
+
+#letterBox.show{
+    max-height:1500px;
+    opacity:1;
+    transform:translateY(0);
+}
+
+#openLetter{
+    display:block;
+    margin:20px auto 40px;
+}
+#finalMessage{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.94);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    opacity:0;
+    visibility:hidden;
+    transition:1s;
+    z-index:99999;
+    padding:20px;
+}
+
+#finalMessage.show{
+    opacity:1;
+    visibility:visible;
+}
+
+#finalMessage h1{
+    color:#ff4d88;
+    font-size:60px;
+    font-family:'Great Vibes',cursive;
+    margin-bottom:20px;
+}
+
+#finalMessage h2{
+    color:white;
+    margin-bottom:20px;
+}
+
+#finalMessage p{
+    font-size:24px;
+    line-height:1.8;
+    color:#ffd8e6;
+}
+</style>
+
+</head>
+
+<body> 
+<div id="loader">
+    <h1>Rishuu ❤️ Ishuu</h1>
+</div>
+
+<canvas id="stars"></canvas>
+
+<div id="hearts"></div>
+
+<div class="hero">
+
+<div>
+
+<h1 class="glow">Rishuu ❤️ Ishuu</h1>
+
+<p class="subtitle">
+
+Every love story is beautiful...
+
+But ours began on
+
+<b>8 July 2025, 10:30 PM</b>
+
+✨
+
+</p>
+
+<div class="counter" id="counter"></div> 
+
+<a href="#memories" class="btn">
+ 
+Play Our Story ❤️
+</a>
+
+</div>
+
+</div>
+<section id="memories">
+
+<h2 class="title">Our Beautiful Memories ❤️</h2>
+
+<div class="slideshow">
+
+<img src="photo1.jpg" class="slide active">
+<img src="photo2.jpg" class="slide">
+<img src="photo3.jpg" class="slide">
+<img src="photo4.jpg" class="slide">
+<img src="photo5.jpg" class="slide">
+<img src="photo6.jpg" class="slide">
+<img src="photo7.jpg" class="slide">
+<img src="photo8.jpg" class="slide">
+
+<div class="caption" id="caption">
+Our First Smile ❤️
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<h2 class="title">A Letter From Rishuu 💌</h2>
+<button class="btn" id="openLetter">
+💌 Open My Heart
+</button>
+
+<<div class="letter" id="letterBox">>
+
+Jaaanu,
+
+It still feels magical that two strangers met online on 
+<b>8 July 2025 at 10:30 PM</b>. 
+and are unseperable no matter whatt.
+koi khch bhi bole pr mein hmesha manta hu ki hme hmare bhagwaan ne he milayaa..
+or mein unko hmesha tq kehta hu tujhe mere life me laane k liyeee, u r thee best thing thst has happened to me all my lifeeee.
+
+Mujhee tohh aaj bhi vishvass ni hotaaa h ki 1 saal hogyee
+aaj bhi vishvas ni hota ki ek reply se dhere dhere aadat se esaa hojaiga ki tere bina ek din chodo ek ghante na bitta paauu.
+kherr mujhe ek sec bhi ni chodna tujhee mrtee dam Tkk..
+thoda gusaa wussa krta hu thoda unsensible huu kbhi kbhi ego me kuch keh detaa hu.. un sab ke liyee apna chota sa bachaaa smjh k maaf kr dia kr. kyu ki yee sb kitaa bi ho in sb see khi khi laakho guna jadaa pyaar krtaa hu hmesha krtaa rahungaaa.
+bs mere se eese heee chipkiii rehnaa chaahe kuch bhi hoo , hm sathmee manage kr leingeee sbkuch.
+
+Hmeshaaa kush rhaa kr essi he sbseee jadaa pyaari lgti h sooooo 
+Thank you for every khii khii
+
+ tq for every late-night baabuu sonaa kuchu puchuu ....
+
+and every moment that made us... us.
+
+<br><br>
+
+You are my peace,
+my happiness,
+my safe place,
+and the best thing that has happened to me.
+
+<br><br>
+
+No matter what life brings,
+I only want one thing...
+
+<b>To keep choosing you,
+again and again,
+every single day.</b>
+
+<br><br>
+
+Happy First Anniversary,
+Merii Jaaan. ❤️
+
+<br><br>
+
+Forever Yours,
+
+<b>Rishuu ❤️</b>
+
+</div>
+
+</section>
+
+<section class="end">
+
+<h1>I Love You Ishuu ❤️</h1>
+
+<p style="font-size:25px;margin-bottom:30px">
+
+Will you stay with me forever?
+
+</p>
+<button class="btn" id="foreverBtn">
+YES, FOREVER ♾️❤️
+</button>
+
+<div id="finalMessage">
+    <h1>❤️ Happy 1st Anniversary ❤️</h1>
+    <h2>Rishuu & Ishuu ♾️</h2>
+    <p>
+        No matter where life takes us,<br>
+        my favorite place will always be beside you. ❤️
+    </p>
+</div>
+</button>
+
+</button>
+
+</section>
+<script>
+  const slides=document.querySelectorAll(".slide");
+
+const captions=[
+"my favourite thing about u...ur Smile  haai haaii❤️",
+"Every  Moment I Fell For You 💕",
+"You Are My Home 🥹",
+"My Favourite Person ❤️",
+"merii sunderrrr patniiiii ✨",
+"Our first Picture , such a precious Memory 📸",
+" my Forever Starts With You ♾️",
+"Happy First Anniversary Merii jaann ❤️"
+];
+
+let current=0;
+
+setInterval(()=>{
+
+slides[current].classList.remove("active");
+
+current=(current+1)%slides.length;
+
+slides[current].classList.add("active");
+
+document.getElementById("caption").innerHTML=captions[current];
+
+},3500);
+
+const startDate = new Date("July 8, 2025 22:30:00");
+
+function updateCounter(){
+
+const now = new Date();
+const diff = now - startDate;
+
+const days = Math.floor(diff/(1000*60*60*24));
+const hours = Math.floor((diff/(1000*60*60))%24);
+const minutes = Math.floor((diff/(1000*60))%60);
+const seconds = Math.floor((diff/1000)%60);
+
+document.getElementById("counter").innerHTML =
+days + " Days ❤️ " +
+hours + " Hours 💖 " +
+minutes + " Minutes 💕 " +
+seconds + " Seconds";
+
+}
+
+setInterval(updateCounter,1000);
+updateCounter();
+document.getElementById("openLetter").addEventListener("click", function(){
+
+document.getElementById("letterBox").classList.add("show");
+
+this.style.display="none";
+
+window.scrollBy({
+top:250,
+behavior:"smooth"
+});
+
+});
+</script>
+<audio id="bgmusic" loop>
+    <source src="Indila - Love Story (Piano Cover)_320k.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+document.querySelector(".btn").addEventListener("click", function () {
+    document.getElementById("bgmusic").play();
+});
+setTimeout(() => {
+    document.getElementById("loader").style.opacity = "0";
+
+    setTimeout(() => {
+        document.getElementById("loader").style.display = "none";
+    },1000);
+
+},2500);
+document.getElementById("foreverBtn").addEventListener("click",function(){
+
+document.getElementById("finalMessage").classList.add("show");
+
+for(let i=0;i<80;i++){
+
+const heart=document.createElement("div");
+
+heart.innerHTML="❤️";
+
+heart.className="heart";
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.fontSize=(20+Math.random()*30)+"px";
+
+heart.style.animationDuration=(3+Math.random()*3)+"s";
+
+document.getElementById("hearts").appendChild(heart);
+
+setTimeout(()=>heart.remove(),6000);
+
+}
+
+});
+
+</script>
+</body>
+
+</html>
